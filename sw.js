@@ -1,6 +1,6 @@
 /* STAY B. V2 — Service Worker (오프라인 앱 셸 캐시)
    범위: 같은 출처의 정적 자산만 캐시합니다. 외부 링크(tel:, https://…)와 POST는 건드리지 않습니다. */
-const CACHE = 'stayb-v2-shell-v2';
+const CACHE = 'stayb-v2-shell-v3';
 const SHELL = [
   './',
   './index.html',
@@ -17,12 +17,15 @@ const SHELL = [
   './images/family-care-guide.webp',
   './images/family-visit.webp',
   './images/og-image.jpg',
+  './images/logo-mark.svg',
   './images/icons/icon-192.png',
   './images/icons/icon-512.png',
   './images/icons/icon-maskable-512.png',
   './images/icons/apple-touch-icon.png',
   './images/icons/favicon.svg',
-  './images/icons/favicon-32.png'
+  './images/icons/favicon-32.png',
+  './images/icons/favicon-16.png',
+  './favicon.ico'
 ];
 
 self.addEventListener('install', (event) => {
