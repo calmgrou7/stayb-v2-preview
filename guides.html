@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="입국 전부터 정착·생활·위기까지 5단계 17개 생활 가이드. STAY B.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>생활 가이드 · STAY B. (컨셉 시안)</title>
+<style>
+:root{color-scheme:light;--bg:#F8F7F2;--card:#fff;--ink:#1E2A24;--head:#1F4D3A;--green:#1F4D3A;--act:#A4462A;--acttext:#A4462A;--sage:#E8EDE3;--line:#C9CEC2;--serif:"Iowan Old Style",Palatino,AppleMyungjo,Batang,serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#131A16;--card:#1B241F;--ink:#E9EDE6;--head:#A9D3BD;--acttext:#F0A489;--sage:#24302A;--line:#3D4A42}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);color:var(--head);line-height:1.35;margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:18px}
+p{margin:0 0 8px}a{color:var(--head)}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+.banner{background:var(--sage);font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:8px;min-height:64px}
+.logo{font:700 22px var(--serif);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:8px}
+.logo small{font:12px system-ui}
+.top{display:none}.top a{min-height:44px;display:flex;align-items:center;padding:0 8px;text-decoration:none;color:var(--ink)}
+a[aria-current]{font-weight:700;text-decoration:underline!important;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#fff;font:600 15px system-ui;text-decoration:none;cursor:pointer}
+.alt{background:transparent;color:var(--head);border-color:var(--head)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+section.page>.wrap>*{margin-top:48px}
+.hero{display:grid;gap:24px;margin-top:24px!important}
+.kicker{color:var(--acttext);font-weight:600;font-size:14px}
+img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--sage);font-size:13px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card img{margin-bottom:16px}
+.warn{border:2px solid var(--act);border-left-width:8px;margin-top:24px!important}.warn h2{color:var(--acttext)}
+.cap{font-size:13px;opacity:.8;margin-top:8px}
+.time{list-style:none;padding:0;margin:16px 0 0;counter-reset:s;border-left:2px solid var(--head)}
+.time li{counter-increment:s;padding:8px 0 8px 16px}.time li::before{content:counter(s) ". ";font-weight:700;color:var(--acttext)}
+.price{font-weight:700;font-size:18px;color:var(--head)}
+details{border-bottom:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;font:600 18px var(--serif);color:var(--head);cursor:pointer}details ul{margin-top:0}
+.tel{display:flex;flex-wrap:wrap;gap:8px}.tel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}thead{display:none}
+tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:8px}td{display:block}td:first-child{font-weight:700}
+form{display:grid;gap:16px;max-width:640px}
+label{display:grid;gap:4px}
+input,textarea{font:16px system-ui;width:100%;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.check{display:flex;gap:8px;align-items:flex-start;min-height:44px}.check input{width:22px;height:22px;min-height:0;flex:none}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:40px 0;font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bottom a{height:60px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+dialog{width:min(92vw,400px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+dialog a{display:flex;align-items:center;min-height:48px}
+@media(max-width:479px){.logo small,header .btn.cta{display:none}}
+@media(min-width:768px){.hero{grid-template-columns:1fr 1fr;align-items:center}thead{display:table-header-group}tr{display:table-row;background:none}td,th{display:table-cell;padding:16px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead tr{display:table-row}}
+@media(min-width:1024px){.top{display:flex}#menuBtn,.bottom{display:none}body{padding-bottom:0}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F4D3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="banner">준비 중인 서비스의 미리보기입니다. 아직 신청을 받지 않으며, 입력 내용은 전송·저장되지 않습니다.</div>
+<header><div class="wrap">
+<a class="logo" href="index.html">Stay B.<small>부산·경남</small></a>
+<nav class="top" aria-label="주 메뉴"><a href="students.html">유학생</a><a href="family.html">가족</a><a href="guides.html" aria-current="page">생활 가이드</a><a href="services.html">서비스와 요금</a><a href="partners.html">대학·기관</a></nav>
+<a class="btn cta" href="services.html#contact">문의하기</a>
+<button class="btn alt" id="menuBtn" aria-haspopup="dialog">메뉴</button>
+</div></header>
+<dialog id="menu" aria-label="전체 메뉴"><a href="index.html">홈 Home</a><a href="students.html">유학생 Students</a><a href="family.html">가족 Families</a><a href="guides.html">생활 가이드 Guides</a><a href="services.html">서비스와 요금 Services</a><a href="partners.html">대학·기관 Partners</a><a href="services.html#contact">문의하기 Contact</a><form method="dialog"><button class="btn alt">닫기 Close</button></form></dialog>
+
+<main>
+<section class="page" id="page-guides"><div class="wrap">
+<div class="hero"><div><p class="kicker">생활 가이드 · Guides</p><h1>5단계, 17개 생활 가이드</h1><p>필요한 단계를 눌러 보세요.</p></div>
+<img loading="lazy" src="images/community-supper.webp" alt="이웃 식당에서 함께 식사하는 친구들 / Friends sharing a meal at a neighborhood eatery"></div>
+<div>
+<details open><summary>1. 입국 전 Before arrival</summary><ul><li>챙겨 갈 서류</li><li>안전하게 숙소 구하기</li><li>한국에서의 첫날</li></ul><p class="cap">공식 출처에서 다시 확인</p></details>
+<details><summary>2. 도착 첫 주 First week</summary><ul><li>공항에서 학교까지</li><li>유심</li><li>은행 계좌</li><li>외국인등록</li></ul><p class="cap">공식 출처에서 다시 확인</p></details>
+<details><summary>3. 정착 Settling in</summary><ul><li>건강보험 고지서 읽기</li><li>전입신고</li><li>교통카드</li></ul><p class="cap">공식 출처에서 다시 확인</p></details>
+<details><summary>4. 생활 Daily life</summary><ul><li>시간제취업 허가 절차</li><li>한국어 무료 강좌</li><li>계약 전 확인 항목</li><li>가족과 함께하는 주말</li></ul><p class="cap">공식 출처에서 다시 확인</p></details>
+<details><summary>5. 위기·병원 Emergencies</summary><ul><li>어디에 연락하나</li><li>긴급 119</li><li>공식 창구 1345</li></ul><p class="cap">공식 출처에서 다시 확인</p></details></div>
+<div class="grid"><div class="card" id="campus"><h3>우리 학교 Our schools</h3><p>부산·경남 12개 캠퍼스 주소와 공식 링크를 준비 중입니다.</p></div>
+<div class="card"><h3>공식 창구 Official lines</h3><div class="tel"><a href="tel:119">119 응급</a><a href="tel:1345">1345 외국인 안내</a><a href="tel:1577-1000">1577-1000 건강보험</a><a href="tel:1600-0051">1600-0051 유학생 허브</a></div></div></div>
+<div><a class="btn" href="services.html#contact">문의하기 Contact us</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>STAY B.는 민간 생활 안내·동행 서비스입니다. 관공서, 행정사 사무소, 의료기관, 여행사, 직업소개소, 부동산 중개사무소가 아닙니다.</p><div class="tel"><a href="tel:119">119 응급</a><a href="tel:1345">1345 외국인 안내</a><a href="tel:1577-1000">1577-1000 건강보험</a><a href="tel:1600-0051">1600-0051 유학생 허브</a></div></div></footer>
+<nav class="bottom" aria-label="하단 메뉴"><a href="index.html">홈</a><a href="guides.html" aria-current="page">가이드</a><a href="services.html">서비스</a><a href="services.html#contact">문의</a></nav>
+
+<script>
+var menu=document.getElementById('menu');
+document.getElementById('menuBtn').onclick=function(){menu.showModal()};
+menu.addEventListener('click',function(e){if(e.target.closest('a'))menu.close()});
+var send=document.getElementById('send');
+if(send)send.onclick=function(){
+ if(document.getElementById('f').reportValidity())document.getElementById('msg').textContent='시안입니다. 입력 내용은 전송·저장되지 않았습니다.';
+};
+</script>
+
+</body>
+</html>

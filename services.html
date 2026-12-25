@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="STAY B. 서비스와 시험 요금 — 포함·제외, 하지 않는 일, 취소·환불, 문의.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>서비스와 요금 · STAY B. (컨셉 시안)</title>
+<style>
+:root{color-scheme:light;--bg:#F8F7F2;--card:#fff;--ink:#1E2A24;--head:#1F4D3A;--green:#1F4D3A;--act:#A4462A;--acttext:#A4462A;--sage:#E8EDE3;--line:#C9CEC2;--serif:"Iowan Old Style",Palatino,AppleMyungjo,Batang,serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#131A16;--card:#1B241F;--ink:#E9EDE6;--head:#A9D3BD;--acttext:#F0A489;--sage:#24302A;--line:#3D4A42}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);color:var(--head);line-height:1.35;margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:18px}
+p{margin:0 0 8px}a{color:var(--head)}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+.banner{background:var(--sage);font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:8px;min-height:64px}
+.logo{font:700 22px var(--serif);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:8px}
+.logo small{font:12px system-ui}
+.top{display:none}.top a{min-height:44px;display:flex;align-items:center;padding:0 8px;text-decoration:none;color:var(--ink)}
+a[aria-current]{font-weight:700;text-decoration:underline!important;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#fff;font:600 15px system-ui;text-decoration:none;cursor:pointer}
+.alt{background:transparent;color:var(--head);border-color:var(--head)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+section.page>.wrap>*{margin-top:48px}
+.hero{display:grid;gap:24px;margin-top:24px!important}
+.kicker{color:var(--acttext);font-weight:600;font-size:14px}
+img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--sage);font-size:13px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card img{margin-bottom:16px}
+.warn{border:2px solid var(--act);border-left-width:8px;margin-top:24px!important}.warn h2{color:var(--acttext)}
+.cap{font-size:13px;opacity:.8;margin-top:8px}
+.time{list-style:none;padding:0;margin:16px 0 0;counter-reset:s;border-left:2px solid var(--head)}
+.time li{counter-increment:s;padding:8px 0 8px 16px}.time li::before{content:counter(s) ". ";font-weight:700;color:var(--acttext)}
+.price{font-weight:700;font-size:18px;color:var(--head)}
+details{border-bottom:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;font:600 18px var(--serif);color:var(--head);cursor:pointer}details ul{margin-top:0}
+.tel{display:flex;flex-wrap:wrap;gap:8px}.tel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}thead{display:none}
+tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:8px}td{display:block}td:first-child{font-weight:700}
+form{display:grid;gap:16px;max-width:640px}
+label{display:grid;gap:4px}
+input,textarea{font:16px system-ui;width:100%;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.check{display:flex;gap:8px;align-items:flex-start;min-height:44px}.check input{width:22px;height:22px;min-height:0;flex:none}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:40px 0;font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bottom a{height:60px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+dialog{width:min(92vw,400px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+dialog a{display:flex;align-items:center;min-height:48px}
+@media(max-width:479px){.logo small,header .btn.cta{display:none}}
+@media(min-width:768px){.hero{grid-template-columns:1fr 1fr;align-items:center}thead{display:table-header-group}tr{display:table-row;background:none}td,th{display:table-cell;padding:16px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead tr{display:table-row}}
+@media(min-width:1024px){.top{display:flex}#menuBtn,.bottom{display:none}body{padding-bottom:0}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F4D3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="banner">준비 중인 서비스의 미리보기입니다. 아직 신청을 받지 않으며, 입력 내용은 전송·저장되지 않습니다.</div>
+<header><div class="wrap">
+<a class="logo" href="index.html">Stay B.<small>부산·경남</small></a>
+<nav class="top" aria-label="주 메뉴"><a href="students.html">유학생</a><a href="family.html">가족</a><a href="guides.html">생활 가이드</a><a href="services.html" aria-current="page">서비스와 요금</a><a href="partners.html">대학·기관</a></nav>
+<a class="btn cta" href="#contact">문의하기</a>
+<button class="btn alt" id="menuBtn" aria-haspopup="dialog">메뉴</button>
+</div></header>
+<dialog id="menu" aria-label="전체 메뉴"><a href="index.html">홈 Home</a><a href="students.html">유학생 Students</a><a href="family.html">가족 Families</a><a href="guides.html">생활 가이드 Guides</a><a href="services.html">서비스와 요금 Services</a><a href="partners.html">대학·기관 Partners</a><a href="#contact">문의하기 Contact</a><form method="dialog"><button class="btn alt">닫기 Close</button></form></dialog>
+
+<main>
+<section class="page" id="page-services"><div class="wrap">
+<div><p class="kicker">서비스와 요금 · Services &amp; prices</p><h1>필요한 만큼만 도와드려요.</h1></div>
+<div><table><thead><tr><th>서비스</th><th>요금</th><th>포함 / 제외</th></tr></thead><tbody>
+<tr><td>무료 가이드·첫 문의</td><td class="price">0원</td><td>포함: 가이드 열람, 문의 접수 / 제외: 개별 상담·동행</td></tr>
+<tr><td>첫 정착 상담 60분+계획표</td><td class="price">5만원</td><td>포함: 상담, 첫 주 계획표 / 제외: 현장 동행</td></tr>
+<tr><td>첫 정착 동행 4시간+결과표</td><td class="price">15만원</td><td>포함: 동행, 결과표 / 제외: 교통 실비</td></tr>
+<tr><td>생활 동행 2시간</td><td class="price">6만원</td><td>포함: 생활 동행 (추가 30분당 1.5만원) / 제외: 교통 등 실비</td></tr>
+<tr><td>가족 정착 상담+반일 동행 2회</td><td class="price">35만원</td><td>포함: 상담, 반일 동행 2회 / 제외: 교통 등 실비</td></tr>
+<tr><td>대학·어학원 파일럿 (한 기수 20~30명)</td><td class="price">300~500만원/학기</td><td>포함: 사전교육, 첫 달 창구, 결과 보고 / 제외: 개인별 유료 동행</td></tr>
+<tr><td>정기 운영계약</td><td class="price">월 150만원부터</td><td>포함: 합의한 범위의 정착 안내 운영 / 제외: 범위 밖 업무</td></tr>
+<tr><td>기업 외국인 직원</td><td class="price">월 80~200만원</td><td>포함: 직원 생활 정착 안내 / 제외: 채용·체류 서류 업무</td></tr>
+</tbody></table><p class="cap">시험 가격이며 첫 10건으로 조정합니다.</p></div>
+<div class="grid"><div class="card"><h2>하지 않는 일</h2><ul><li>병원 예약 대행·진료 통역·병원 소개</li><li>비자·체류 서류 작성 대행</li><li>여행 상품 판매</li><li>일자리 소개·알선</li><li>주택 중개</li><li>보험 판매·권유</li><li>자가용 유상 픽업</li></ul></div>
+<div class="card"><h2>취소·환불</h2><ul><li>이용 3일 전: 전액 환불</li><li>이용 1~2일 전: 50% 환불</li><li>당일: 환불 없음</li></ul></div></div>
+<div id="contact" style="scroll-margin-top:88px"><h2>문의하기 Contact</h2><p><strong>건강 상태·여권번호·외국인등록번호는 적지 마세요.</strong></p>
+<form id="f">
+<label>이름(닉네임) · 필수<input required autocomplete="off"></label>
+<label>연락처 · 필수<input required autocomplete="off"></label>
+<label>문의 내용 · 필수<textarea rows="4" required></textarea></label>
+<label>학교 · 선택<input></label><label>국적 · 선택<input></label><label>선호 언어 · 선택<input></label>
+<label class="check"><input type="checkbox" required><span>(필수) 개인정보 수집·이용 동의</span></label>
+<label class="check"><input type="checkbox"><span>(선택) 행정사 상담을 위해 협력 행정사에게 이름·연락처·문의 내용 제공 동의 (거부해도 다른 안내 가능)</span></label>
+<label class="check"><input type="checkbox"><span>(선택) 행사·서비스 소식 수신 동의</span></label>
+<button type="button" class="btn" id="send">보내기 Send</button>
+<p id="msg" role="status"></p></form></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>STAY B.는 민간 생활 안내·동행 서비스입니다. 관공서, 행정사 사무소, 의료기관, 여행사, 직업소개소, 부동산 중개사무소가 아닙니다.</p><div class="tel"><a href="tel:119">119 응급</a><a href="tel:1345">1345 외국인 안내</a><a href="tel:1577-1000">1577-1000 건강보험</a><a href="tel:1600-0051">1600-0051 유학생 허브</a></div></div></footer>
+<nav class="bottom" aria-label="하단 메뉴"><a href="index.html">홈</a><a href="guides.html">가이드</a><a href="services.html" aria-current="page">서비스</a><a href="#contact">문의</a></nav>
+
+<script>
+var menu=document.getElementById('menu');
+document.getElementById('menuBtn').onclick=function(){menu.showModal()};
+menu.addEventListener('click',function(e){if(e.target.closest('a'))menu.close()});
+var send=document.getElementById('send');
+if(send)send.onclick=function(){
+ if(document.getElementById('f').reportValidity())document.getElementById('msg').textContent='시안입니다. 입력 내용은 전송·저장되지 않았습니다.';
+};
+</script>
+
+</body>
+</html>

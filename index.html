@@ -1,0 +1,353 @@
+<!doctype html>
+<!-- STAY B. V2 디자인 시스템
+ 색: 딥그린 #1F4D3A(주), 아이보리 #F8F7F2(바탕), 테라코타 #A4462A(행동), 잉크 #1E2A24, 세이지 #E8EDE3
+ 서체: 제목=시스템 세리프, 본문=시스템 산세리프, clamp() 스케일
+ 모티프: 생활 수첩. 단계 탭은 색인표, 섹션 구분은 괘선
+ 토큰: 간격 --s1~--s5, 라운드 --r(카드)/--rs(입력), 폭 --w 1200px, 포커스 3px + offset 3px
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STAY B. V2 — 반응형 홈페이지</title>
+<meta name="description" content="부산·경남 유학생과 가족의 입국 준비부터 일상 정착까지 안내하는 STAY B. 홈페이지 시안.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STAY B. V2 — 부산·경남에서, 내 집처럼. (컨셉 시안)">
+<meta property="og:description" content="유학생과 가족의 입국 준비부터 일상 정착까지. 무료 가이드로 확인하고, 필요할 때는 함께 가요.">
+<meta property="og:image" content="images/og-image.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F4D3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stay B.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f8f7f2;--card:#fffefa;--ink:#1e2a24;--mute:#4d5b53;--green:#1f4d3a;--on-green:#fff;--terra:#a4462a;--on-terra:#fff;--sage:#e8ede3;--sand:#f3e6dc;--mist:#e3ecec;--butter:#f2ecd6;--line:#c9cec2;--focus:#a4462a;
+--serif:"Iowan Old Style","Palatino Linotype",AppleMyungjo,"Nanum Myeongjo",Batang,serif;--sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic","Noto Sans KR",sans-serif;
+--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:clamp(48px,7vw,96px);--r:14px;--rs:8px;--w:1200px;--shadow:0 10px 30px -18px rgba(31,77,58,.45);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a16;--card:#1a251f;--ink:#eeeade;--mute:#b9c4bc;--green:#a3d1b8;--on-green:#10261c;--terra:#ee9f81;--on-terra:#2b0f06;--sage:#223128;--sand:#33261f;--mist:#1e2d2f;--butter:#302d1f;--line:#43534a;--focus:#ee9f81;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121a16;--card:#1a251f;--ink:#eeeade;--mute:#b9c4bc;--green:#a3d1b8;--on-green:#10261c;--terra:#ee9f81;--on-terra:#2b0f06;--sage:#223128;--sand:#33261f;--mist:#1e2d2f;--butter:#302d1f;--line:#43534a;--focus:#ee9f81;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,.95rem + .2vw,17px)/1.7 var(--sans);word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;margin:0 0 var(--s1);text-wrap:balance}
+h1{font-size:clamp(2.1rem,1.2rem + 3.6vw,3.6rem)}h2{font-size:clamp(1.55rem,1.15rem + 1.7vw,2.35rem)}h3{font-size:clamp(1.12rem,1.05rem + .35vw,1.35rem)}
+p{margin:0 0 var(--s2);max-width:62ch}a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 32px,var(--w));margin-inline:auto}
+section{padding-block:var(--s5)}section+section{border-top:1px solid var(--line)}
+.lead{color:var(--mute);margin-bottom:var(--s3)}
+.skip{position:absolute;left:8px;top:-80px;background:var(--card);padding:12px;z-index:50}.skip:focus{top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:2px solid var(--green);border-radius:999px;font:600 1rem var(--sans);background:var(--green);color:var(--on-green);text-decoration:none;cursor:pointer;text-align:center}
+.btn.sec{background:transparent;color:var(--green)}.btn.ter{background:var(--terra);border-color:var(--terra);color:var(--on-terra)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.badge{display:inline-block;border:1px solid var(--terra);color:var(--terra);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:600}
+.banner{background:var(--butter);text-align:center;font-size:.9rem;padding:8px 16px}.banner p{margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+.bar{display:flex;align-items:center;gap:var(--s1);min-height:64px}
+.mark{font:700 1.5rem var(--serif);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.mark small{font:500 .75rem var(--sans);margin-left:8px;color:var(--mute)}
+.ic{min:0;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
+.top{display:none}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(86vw,340px);border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);padding:max(16px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px))}
+dialog::backdrop{background:rgba(10,25,18,.55)}
+dialog nav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.app{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+.app a{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;text-decoration:none}
+.app svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.img-slot{margin:0;width:100%}.img-slot__ph,.img-slot img{display:flex;align-items:center;justify-content:center;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:2px dashed var(--green);background:var(--sage);color:var(--mute);font:600 .9rem var(--sans);padding:8px;text-align:center}
+.img-slot img{border:0;padding:0}
+.img-slot[data-ratio="16:9"] :is(.img-slot__ph,img){aspect-ratio:16/9}.img-slot[data-ratio="1:1"] :is(.img-slot__ph,img){aspect-ratio:1}
+.hero{padding-block:var(--s3) var(--s5);display:grid;gap:var(--s3)}
+.grid{display:grid;gap:var(--s2);margin:var(--s3) 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column;align-items:flex-start}
+.card .btn{margin-top:auto}
+.who .card{border-top:8px solid var(--green);border-radius:var(--rs)}
+.who .c2{background:var(--sand);border-top-color:var(--terra)}.who .c3{background:var(--mist)}.who .c4{background:var(--butter);border-top-color:var(--terra)}
+.split{display:grid;gap:var(--s4);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:3px solid var(--green)}
+.tabs button{min-height:48px;padding:8px 14px;border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;background:var(--sage);color:var(--ink);font:600 .95rem var(--sans);cursor:pointer}
+.tabs [aria-selected=true]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.panel{background:var(--card) repeating-linear-gradient(transparent 0 55px,var(--line) 55px 56px);padding:0 var(--s2);box-shadow:var(--shadow)}
+.panel ul,.list{list-style:none;margin:0;padding:0}
+.panel li{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.panel li a{min-height:44px;display:inline-flex;align-items:center;flex:none;font-size:.9rem}
+.price{font:700 1.7rem var(--serif);color:var(--green);margin:auto 0 var(--s2)}.price small{font:500 .85rem var(--sans);color:var(--mute)}
+.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.no li::before{content:"✕  ";color:var(--terra);font-weight:700}.yes li::before{content:"✓  ";color:var(--green);font-weight:700}
+label{display:block;font-weight:600}
+input[type=text],input[type=email],input[type=search],select,textarea{width:100%;min-height:48px;margin-top:4px;padding:10px 14px;border:1px solid var(--mute);border-radius:var(--rs);background:var(--card);color:var(--ink);font:1rem var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s2) 0}
+.chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:500}
+.campus{display:grid;gap:var(--s1);padding:0;list-style:none}
+.campus li{background:var(--card);border-left:4px solid var(--green);padding:12px 16px}.campus a{display:inline-flex;align-items:center;min-height:44px}
+.b2b{background:var(--sage);padding:var(--s3);border-radius:var(--r);display:grid;gap:var(--s3)}
+.notice{background:var(--sand);border-left:6px solid var(--terra);padding:var(--s2) var(--s3);margin:var(--s3) 0}
+.tel{display:grid;gap:var(--s1);padding:0;list-style:none}
+.tel a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:64px;padding:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rs);text-decoration:none;color:var(--ink)}
+.tel strong{font:700 1.4rem var(--serif);color:var(--green);min-width:6.5em}
+details{border-bottom:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);cursor:pointer;font-weight:600;list-style:none}summary::after{content:"+";font-size:1.5rem;color:var(--terra)}details[open] summary::after{content:"−"}
+.form{max-width:680px}.field{margin-bottom:var(--s3)}fieldset{border:0;padding:0;margin:0 0 var(--s3)}legend{font-weight:600}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:8px 0;font-weight:500}.check input{width:24px;height:24px;flex:none;accent-color:var(--green)}
+.err{color:var(--terra);font-weight:600;margin:4px 0 0}
+footer{background:var(--sage);padding:var(--s4) 0;font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;gap:0 var(--s3);margin-bottom:var(--s3)}footer nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center}footer p a[href^="tel"]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;margin:0 2px}
+@media(min-width:768px){.grid,.campus,.tel{grid-template-columns:1fr 1fr}.split,.b2b{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){body{padding-bottom:env(safe-area-inset-bottom,0px)}.app,.menu{display:none}.top{display:flex;align-items:center;gap:4px}.top a:not(.btn){min-height:44px;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600}
+.hero{position:relative;display:block;padding-top:var(--s3)}.hero .copy{position:absolute;z-index:2;left:0;top:50%;transform:translateY(-50%);width:44%;padding:var(--s3)}.hero .img-slot__ph{justify-content:flex-end;padding-right:16%}
+.hero:has(img) .copy{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:var(--r)}
+.who{grid-template-columns:repeat(4,1fr)}.svc{grid-template-columns:repeat(3,1fr)}.campus{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="banner" role="note"><p data-en="Preview only. We are not taking requests yet; nothing you type is sent or stored. Some details are in Korean for now.">준비 중인 서비스의 미리보기입니다. 아직 신청을 받지 않으며, 입력 내용은 전송·저장되지 않습니다.</p></div>
+<header>
+ <div class="wrap bar">
+  <a class="mark" href="#main">Stay B.<small data-en="Busan and Gyeongnam">부산·경남</small></a>
+  <nav class="top" aria-label="주 메뉴">
+   <a href="students.html" data-en="Students">유학생</a><a href="family.html" data-en="Families">가족</a><a href="guides.html" data-en="Guides">생활 가이드</a><a href="services.html" data-en="Prices">서비스와 요금</a><a href="partners.html" data-en="Schools">대학·기관</a><a class="btn ter" href="#contact" data-en="Ask us">문의하기</a>
+  </nav>
+  <button type="button" class="ic" id="lang" aria-label="Switch to English">EN</button>
+  <button type="button" class="ic menu" id="open" aria-expanded="false" aria-controls="drawer" data-en="Menu">메뉴</button>
+ </div>
+</header>
+<dialog id="drawer" aria-label="전체 메뉴">
+ <button type="button" class="ic" id="close" data-en="Close">닫기</button>
+ <nav aria-label="전체 메뉴">
+  <a href="students.html" data-en="Students">유학생</a><a href="family.html" data-en="Families">가족</a><a href="guides.html" data-en="Guides">생활 가이드</a><a href="services.html" data-en="Services and prices">서비스와 요금</a><a href="partners.html" data-en="Schools and partners">대학·기관</a><a href="family.html#care" data-en="If someone is sick">가족이 아플 때</a><a href="guides.html#campus" data-en="My campus">우리 학교</a><a href="#faq">FAQ</a><a href="#contact" data-en="Ask us">문의하기</a>
+ </nav>
+</dialog>
+
+<main id="main">
+<section class="wrap hero" aria-labelledby="h-hero">
+ <div class="copy">
+  <h1 id="h-hero" data-en="Feel at home in Busan and Gyeongnam.">부산·경남에서, 내 집처럼.</h1>
+  <p data-en="From packing to daily life, for students and their families. Start with free guides. Ask us to come along when you need to.">유학생과 가족의 입국 준비부터 일상 정착까지. 무료 가이드로 확인하고, 필요할 때는 함께 가요.</p>
+  <div class="row"><a class="btn ter" href="#guides" data-en="Find my stage">내 단계 찾기</a><a class="btn sec" href="#contact" data-en="Ask us">문의하기</a></div>
+ </div>
+ <!-- IMAGE: hero-home / 16:9 / Gwangan Bridge and Jinju Nam River across an open book, students and family walking on the right, left 40% calm ivory space / alt: 부산·경남에서 함께 걷는 유학생과 가족 -->
+ <figure class="img-slot" data-slot="hero-home" data-ratio="16:9"><img src="images/hero-home.webp" width="1600" height="900" alt="부산·경남에서 함께 걷는 유학생과 가족" fetchpriority="high" decoding="async"></figure>
+</section>
+
+<section class="wrap" aria-labelledby="h-who">
+ <h2 id="h-who" data-en="Who are you looking for?">누구를 위해 찾으셨나요?</h2>
+ <div class="grid who">
+  <article class="card c1" id="student"><span data-en="Student">유학생</span><h3 data-en="New here">처음이라면</h3><p data-en="SIM, bank, registration: we plan the order and go with you.">유심, 은행, 외국인등록. 순서를 정리하고 함께 가요.</p><a class="btn" href="students.html" data-en="For students">유학생 안내</a></article>
+  <article class="card c2" id="family"><span data-en="Family">가족</span><h3 data-en="Coming with family">가족과 함께라면</h3><p data-en="Start with eligibility and the insurance gap.">동반 조건과 보험 공백부터 먼저 확인해요.</p><a class="btn" href="family.html#gap" data-en="For families">가족 안내</a></article>
+  <article class="card c3"><span data-en="Care">아플 때</span><h3 data-en="If someone is sick">가족이 아플 때</h3><p data-en="In an emergency, call 119. Official help lines in one place.">긴급하면 119. 공식 상담 창구를 모았어요.</p><a class="btn" href="family.html#care" data-en="Official contacts">공식 창구 보기</a></article>
+  <article class="card c4"><span data-en="Travel">가족 방문</span><h3 data-en="Family visiting">가족이 방문한다면</h3><p data-en="Places to share at graduation or over the break.">졸업식과 방학에 함께 갈 곳을 골라 보세요.</p><a class="btn" href="family.html#visit" data-en="Trip ideas">일정 아이디어</a></article>
+ </div>
+</section>
+
+<section class="wrap" id="guides" aria-labelledby="h-stage">
+ <h2 id="h-stage" data-en="Where are you now?">지금 어느 단계인가요?</h2>
+ <p class="lead" data-en="See only what matters now. 17 guides in 5 stages.">내 상황에 맞는 할 일만 볼 수 있어요. 5단계 17개 가이드.</p>
+ <div class="tabs" role="tablist" aria-label="단계 선택" id="tabs"></div>
+ <div id="panels"></div>
+</section>
+
+<section class="wrap" id="services" aria-labelledby="h-svc">
+ <h2 id="h-svc" data-en="Help, only as much as you need">필요한 만큼만 도와드려요</h2>
+ <p class="lead" data-en="See scope and price first.">범위와 비용을 먼저 확인하고 결정하세요.</p>
+ <span class="badge" data-en="Trial prices, not final">가격은 시험안이며 최종 확정 전</span>
+ <div class="grid svc">
+  <article class="card"><h3 data-en="First-step consultation">첫 정착 상담</h3><p data-en="60 minutes online and your first-week plan.">60분 상담과 내 첫 주 계획표</p><p class="price">5만원</p><a class="btn sec" href="#contact" data-en="Ask about it">상담 문의</a></article>
+  <article class="card"><h3 data-en="First-step accompaniment">첫 정착 동행</h3><p data-en="Half a day at the places you need. Transport costs extra.">반나절, 꼭 필요한 곳을 함께. 교통 실비 별도</p><p class="price">15만원 <small>4시간</small></p><a class="btn sec" href="#contact" data-en="Ask about it">동행 문의</a></article>
+  <article class="card"><h3 data-en="Daily-life accompaniment">생활 동행</h3><p data-en="Bank, phone and contract errands. From 2 hours.">은행·통신·계약, 2시간부터</p><p class="price">6만원 <small>2시간</small></p><a class="btn sec" href="#contact" data-en="Check availability">가능 일정 확인</a></article>
+  <article class="card"><h3 data-en="Family settling-in">가족 정착</h3><p data-en="A family checklist, one consultation and two half-day visits.">가족 준비표, 상담과 반일 동행 2회</p><p class="price">35만원</p><a class="btn sec" href="#contact" data-en="Ask for families">가족 상담 문의</a></article>
+  <article class="card"><h3 data-en="Administrative agent referral">행정사 안내</h3><p data-en="Visa and stay decisions belong to a licensed agent. Their fee is agreed directly with them. We take no share.">비자·체류 판단은 자격 있는 행정사가 해요. 비용은 행정사와 직접 정하고, STAY B는 나눠 받지 않아요.</p><p class="price"><small data-en="Partner to be confirmed">협력 행정사 확정 후 안내</small></p><a class="btn sec" href="#contact" data-en="Ask for guidance">행정사 안내 받기</a></article>
+  <!-- IMAGE: student-campus / 4:3 / two international students checking a notebook beside a suitcase on a hillside campus path / alt: 캠퍼스에서 첫 주 계획을 확인하는 유학생 -->
+  <figure class="img-slot" data-slot="student-campus" data-ratio="4:3"><img src="images/student-campus.webp" width="1080" height="810" alt="캠퍼스에서 첫 주 계획을 확인하는 유학생" loading="lazy" decoding="async"></figure>
+ </div>
+ <a class="btn" href="#contact" data-en="Ask about prices">요금 문의</a><a class="btn sec" href="services.html" data-en="All services and prices">서비스·요금 전체 보기</a>
+</section>
+
+<section class="wrap" id="trust" aria-labelledby="h-why">
+ <h2 id="h-why" data-en="Clear about who does what">누가 무엇을 하는지 분명하게</h2>
+ <p class="lead" data-en="What we can’t do, we point you to.">우리가 못 하는 일은 맡을 수 있는 곳을 알려 드려요.</p>
+ <div class="split">
+  <div><h3 data-en="What we do">하는 일</h3><ul class="list yes"><li data-en="Guides and checklists from public sources">공개 정보 기반 가이드와 체크리스트</li><li data-en="Accompaniment for daily errands">은행·통신 등 생활 업무 동행</li><li data-en="Non-medical interpreting for daily life and contracts">생활·계약 통역 (진료 제외)</li><li data-en="One plan for the whole family">가족 일정까지 한 장에 정리</li></ul></div>
+  <div><h3 data-en="What we don’t do">하지 않는 일</h3><ul class="list no"><li data-en="Medical booking, interpreting or recommendations">병원 예약·통역·추천</li><li data-en="Preparing or filing visa papers">비자 서류 대행</li><li data-en="Selling travel products">여행 상품 판매</li><li data-en="Job placement">일자리 알선</li><li data-en="Housing brokerage">주택 중개</li><li data-en="Selling or soliciting insurance">보험 판매·권유</li></ul></div>
+  <!-- IMAGE: family-settle / 4:3 / graduate student, spouse and child planning the week at a kitchen table with a paper calendar / alt: 식탁에서 한 주를 계획하는 유학생 가족 -->
+  <figure class="img-slot" data-slot="family-settle" data-ratio="4:3"><img src="images/family-settle.webp" width="1080" height="810" alt="식탁에서 한 주를 계획하는 유학생 가족" loading="lazy" decoding="async"></figure>
+  <div><p data-en="Licensed work is handled by licensed people, under their own name. We never hold deposits, tuition or government fees.">자격이 필요한 업무는 자격 있는 사람이 본인 이름으로 맡아요. 보증금·등록금·관공서 수수료는 대신 받거나 보관하지 않아요.</p><a class="btn sec" href="#terms" data-en="How we work">이용 원칙</a></div>
+ </div>
+</section>
+
+<section class="wrap" id="campus" aria-labelledby="h-campus">
+ <h2 id="h-campus" data-en="Start from your campus">우리 학교 주변부터</h2>
+ <p class="lead" data-en="Addresses and official sites of 12 campuses in Busan and Gyeongnam.">부산·경남 12개 캠퍼스 주소와 공식 안내</p>
+ <label for="q" data-en="School name or address">학교 이름 또는 주소</label>
+ <input type="search" id="q" autocomplete="off">
+ <div class="chips" id="quick"></div>
+ <p id="count" role="status"></p>
+ <ul class="campus" id="schools"></ul>
+ <p>자료: 한국대학교육협의회 공공데이터, 기준일 2026-03-18</p>
+</section>
+
+<section class="wrap" id="partners" aria-labelledby="h-b2b">
+ <div class="b2b">
+  <div><h2 id="h-b2b" data-en="Fewer repeat questions in month one">신입생 첫 달의 반복 문의를 함께 줄입니다</h2><p data-en="A pilot for universities and language schools. Start with one intake.">대학·어학원을 위한 시범 운영. 한 학기, 한 기수부터 제안합니다.</p><ul class="list"><li data-en="Pre-arrival guidance and checklists">입국 전 안내와 체크리스트</li><li data-en="A first-month contact point for daily-life questions">첫 달 생활 문의 창구</li><li data-en="A report on repeat and open questions">반복 문의·미해결 건 보고</li></ul><p></p><a class="btn ter" href="partners.html" data-en="Request a proposal">제안서 요청</a></div>
+  <!-- IMAGE: community-supper / 1:1 / top view of four friends sharing gimbap and soup at a neighborhood eatery / alt: 동네 식당에서 함께 식사하는 학생들 -->
+  <figure class="img-slot" data-slot="community-supper" data-ratio="1:1"><img src="images/community-supper.webp" width="800" height="800" alt="동네 식당에서 함께 식사하는 학생들" loading="lazy" decoding="async"></figure>
+ </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-fam">
+ <h2 id="h-fam" data-en="For families">가족 안내</h2>
+ <div class="notice" id="gap">
+  <h3 data-en="First, check the health insurance gap">가장 먼저, 건강보험 공백</h3>
+  <p data-en="Most foreign residents join the regional National Health Insurance only after 6 months in Korea. D-2 students join on arrival. Exceptions exist, so confirm your case at 1577-1000.">일반 체류 외국인의 건강보험 지역가입은 원칙적으로 <strong>입국 6개월 후</strong>예요. D-2 유학생은 입국 때부터 가입돼요. 직장 피부양자 등 예외가 있으니 1577-1000에서 확인하세요.</p>
+  <p data-en="Family stay is limited by visa and course. Most language-course students cannot bring family.">가족 동반은 체류자격과 과정에 따라 제한돼요. 어학연수생은 대부분 동반이 어려워요.</p>
+ </div>
+ <div class="split">
+  <div id="care">
+   <h3 data-en="If someone is sick: official contacts">가족이 아플 때: 공식 창구</h3>
+   <ul class="tel">
+    <li><a href="tel:119"><strong>119</strong><span data-en="Emergency">응급 상황</span></a></li>
+    <li><a href="tel:1345"><strong>1345</strong><span data-en="Immigration Contact Center">외국인 종합 안내</span></a></li>
+    <li><a href="tel:1577-1000"><strong>1577-1000</strong><span data-en="National Health Insurance Service">국민건강보험공단</span></a></li>
+    <li><a href="tel:1600-0051"><strong>1600-0051</strong><span data-en="Study Busan Hub (students)">부산 외국인 유학생 통합지원 허브</span></a></li>
+   </ul>
+   <p data-en="STAY B. only lists official contacts. Whether the student hub also serves family members is not yet confirmed.">STAY B.는 공식 창구만 안내해요. 유학생 허브를 가족도 이용할 수 있는지는 확인 전이에요.</p>
+   <!-- IMAGE: family-care-guide / 4:3 / public information desk, staff showing a paper map to an older parent and adult daughter, no medical equipment or white coats / alt: 안내 창구에서 지도를 보는 가족 -->
+   <figure class="img-slot" data-slot="family-care-guide" data-ratio="4:3"><img src="images/family-care-guide.webp" width="1080" height="810" alt="안내 창구에서 지도를 보는 가족" loading="lazy" decoding="async"></figure>
+  </div>
+  <div id="visit">
+   <h3 data-en="When family visits: free ideas">가족이 방문한다면: 무료 일정 아이디어</h3>
+   <ul class="list">
+    <li data-en="Busan, by the sea: a gentle walk at Gwangalli with a view of the bridge">부산 바다: 광안리에서 다리를 보며 천천히 걷기</li>
+    <li data-en="Jinju, by the river: Jinjuseong Fortress and the Nam River">진주 강변: 진주성과 남강 산책</li>
+    <li data-en="Graduation day: campus photos, then a nearby meal">졸업식 날: 캠퍼스 사진 후 학교 근처 식사</li>
+   </ul>
+   <p data-en="Check opening hours and access before you go.">가기 전에 운영 시간과 이동 편의를 확인하세요.</p>
+   <!-- IMAGE: family-visit / 4:3 / parents and their student child strolling on a Busan seaside boardwalk, late afternoon / alt: 부산 바닷가를 걷는 유학생과 부모님 -->
+   <figure class="img-slot" data-slot="family-visit" data-ratio="4:3"><img src="images/family-visit.webp" width="1080" height="810" alt="부산 바닷가를 걷는 유학생과 부모님" loading="lazy" decoding="async"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="wrap" id="faq" aria-labelledby="h-faq">
+ <h2 id="h-faq" data-en="Before you ask">먼저 궁금한 것들</h2>
+ <details><summary data-en="What does it cost?">비용이 드나요?</summary><p data-en="Guides are free. Accompaniment and consultations are paid; the prices shown are trial prices.">가이드는 무료예요. 상담과 동행은 유료이며, 표시한 가격은 확정 전 시험안이에요.</p></details>
+ <details><summary data-en="Which languages?">어떤 언어로 도와주나요?</summary><p data-en="Korean and English first. More languages only when someone can actually answer in them.">한국어와 영어부터 준비해요. 다른 언어는 실제로 답할 사람이 있을 때 추가해요.</p></details>
+ <details><summary data-en="How far does the help go?">어디까지 도와주나요?</summary><p>생활 준비 안내, 은행·통신 등 생활 업무 동행, 생활·계약 통역을 해요. 비자 서류 작성·신청, 진료 관련 업무, 여행 상품 판매, 일자리·주택 중개, 보험 판매는 하지 않아요.</p></details>
+ <details><summary data-en="What about hospitals?">병원 관련 도움도 받을 수 있나요?</summary><p data-en="We only list official contacts. In an emergency, call 119.">공식 창구만 안내해요. 긴급하면 119에 전화하세요.</p></details>
+ <details><summary data-en="How is my information handled?">개인정보는 어떻게 다루나요?</summary><p>답변에 필요한 최소 정보만 받을 계획이에요. 건강정보, 여권번호, 외국인등록번호는 적지 마세요. 이 미리보기에서는 아무것도 전송·저장되지 않아요.</p></details>
+ <details><summary data-en="Are you a government office?">관공서나 행정사 사무소인가요?</summary><p data-en="No. STAY B. is a private guidance and accompaniment service.">아니에요. 민간 생활 안내·동행 서비스예요.</p></details>
+</section>
+
+<section class="wrap" id="contact" aria-labelledby="h-ask">
+ <h2 id="h-ask" data-en="Tell us what you need">상황을 알려 주세요</h2>
+ <p class="lead" data-en="We reply within 2 business days. Do not include health details or ID numbers. (Preview: nothing is sent.)">영업일 2일 안에 답해 드려요. 건강정보와 여권번호는 적지 마세요. (시안: 전송되지 않습니다.)</p>
+ <form class="form" id="f" novalidate>
+  <div class="field"><label for="name" data-en="Name or nickname (required)">이름 또는 닉네임 (필수)</label><input type="text" id="name" required autocomplete="nickname" aria-describedby="e-name"><p class="err" id="e-name" hidden>이름이나 닉네임을 적어 주세요.</p></div>
+  <div class="field"><label for="email" data-en="Email (required)">이메일 (필수)</label><input type="email" id="email" required autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email" hidden>name@example.com 형식의 이메일을 적어 주세요.</p></div>
+  <div class="field"><label for="type" data-en="Your situation (optional)">현재 상황 (선택)</label><select id="type"><option value="">선택 안 함</option><option>유학생</option><option>가족</option><option>가족 방문 준비 정보</option><option>대학·기관</option></select></div>
+  <fieldset><legend data-en="Nationality (optional)">국적 (선택)</legend><div class="chips" id="nats"></div><label for="other" data-en="If other, type it">기타라면 직접 입력</label><input type="text" id="other"></fieldset>
+  <div class="field"><label for="msg" data-en="Your question (required)">문의 내용 (필수)</label><textarea id="msg" rows="5" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg" hidden>궁금한 내용을 적어 주세요.</p></div>
+  <p>수집 항목: 이름, 이메일, 문의 내용(필수), 상황·국적(선택). 목적: 문의 답변. 보유: 답변 완료 후 6개월. 동의를 거부할 수 있으며, 거부하면 온라인 문의가 어렵습니다.</p>
+  <label class="check" for="c1"><input type="checkbox" id="c1" required aria-describedby="e-c1"><span data-en="(Required) I agree to the collection and use of my personal information.">(필수) 개인정보 수집·이용에 동의합니다.</span></label><p class="err" id="e-c1" hidden>수집·이용 동의에 체크해 주세요.</p>
+  <label class="check" for="c2"><input type="checkbox" id="c2" required aria-describedby="e-c2"><span data-en="(Confirm) I have not written health details or passport or registration numbers.">(확인) 건강정보·여권번호 등 민감한 정보를 적지 않았습니다.</span></label><p class="err" id="e-c2" hidden>민감한 정보를 적지 않았는지 확인해 주세요.</p>
+  <label class="check" for="c3"><input type="checkbox" id="c3"><span data-en="(Optional) Share my name, email and question with a partner administrative agent.">(선택) 행정사 상담을 위해 이름·이메일·문의 내용을 행정사에게 전달하는 데 동의합니다.</span></label>
+  <p>전달받을 행정사의 이름과 보유 기간은 확정 후 여기에 표시하며, 그 전에는 전달하지 않습니다. 동의하지 않아도 다른 안내를 받을 수 있습니다.</p>
+  <button type="button" class="btn ter" id="send" data-en="Send">문의 보내기</button>
+  <p class="notice" id="done" role="status" hidden>시안입니다. 입력 내용은 전송·저장되지 않았습니다.</p>
+ </form>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <nav aria-label="사이트맵"><a href="students.html" data-en="Students">유학생</a><a href="family.html" data-en="Families">가족</a><a href="guides.html" data-en="Guides">생활 가이드</a><a href="services.html" data-en="Services and prices">서비스와 요금</a><a href="partners.html" data-en="Schools">대학·기관</a><a href="#terms" data-en="How we work">이용 원칙</a><a href="#terms" data-en="Terms">이용약관</a><a href="#privacy" data-en="Privacy">개인정보처리방침</a></nav>
+  <details id="terms"><summary data-en="How we work and terms">이용 원칙·이용약관</summary><p>범위와 비용을 먼저 확인한 뒤 진행합니다. 자격이 필요한 업무는 하지 않습니다. 정식 약관은 서비스 시작 전에 게시합니다.</p></details>
+  <details id="privacy"><summary data-en="Privacy policy">개인정보처리방침</summary><p>정식 방침은 접수 기능을 열기 전에 게시합니다. 이 미리보기는 어떤 정보도 전송·저장하지 않습니다.</p></details>
+  <p><br>운영 주체: 사업자 정보 확정 후 표시 예정. Stay B는 가칭입니다.</p>
+  <p data-en="STAY B. is a private guidance and accompaniment service. It is not a government office, administrative agent, medical provider, travel agency, job placement office or real estate broker. Information is general; please check official sources.">STAY B.는 민간 생활 안내·동행 서비스입니다. 관공서, 행정사 사무소, 의료기관, 여행사, 직업소개소, 부동산 중개사무소가 아닙니다. 정보는 일반 안내이니 공식 출처에서 다시 확인해 주세요.</p>
+  <p data-en="Preview. Images will be AI-generated illustrations.">시안입니다. 이미지는 AI 생성 일러스트입니다.</p>
+  <p><a href="tel:119">119</a> 응급 / <a href="tel:1345">1345</a> 외국인 안내 / <a href="tel:1577-1000">1577-1000</a> 건강보험 / <a href="tel:1600-0051">1600-0051</a> 유학생 허브</p>
+ </div>
+</footer>
+
+<nav class="app" aria-label="빠른 메뉴">
+ <a href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span data-en="Home">홈</span></a>
+ <a href="guides.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l1 2 1-2h7v15h-7l-1 2-1-2H4zM12 6v13"/></svg><span data-en="Guides">가이드</span></a>
+ <a href="services.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM9 7V4h6v3"/></svg><span data-en="Services">서비스</span></a>
+ <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3z"/></svg><span data-en="Ask">문의</span></a>
+</nav>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id), el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+let en=false;
+/* 단계와 가이드 17개: [한국어, 영어] */
+const S=[
+['입국 전','Before arrival',[['챙겨 갈 서류','Documents to bring'],['안전하게 숙소 구하기','Finding housing safely'],['한국에서의 첫날','Your first day']]],
+['정착 중','Settling in',[['외국인등록 준비물','Alien registration'],['은행·휴대폰 개설 순서','Bank and phone, in order'],['건강보험','Health insurance'],['교통·긴급 연락처','Transport and emergency numbers']]],
+['생활·일','Life and work',[['시간제취업 기본 규칙','Part-time work rules'],['첫 아르바이트 전 체크리스트','Before your first job'],['생활비 아끼기','Saving on living costs'],['외롭거나 힘들 때','When you feel alone']]],
+['비자·졸업 이후','Visa and after',[['내 만료일 알기','Know your expiry date'],['연장과 여권 갱신은 달라요','Stay extension and passport renewal'],['졸업 후 한국에 남는 길','Staying after graduation'],['삶의 큰 변화가 생길 때','Big life changes']]],
+['가족 초청','Inviting family',[['부모님 단기 방문','Short visit by parents'],['배우자·자녀 동반 거주','Living with spouse and children']]]];
+const tabs=$('tabs'),panels=$('panels');
+function pick(i,focus){[...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;panels.children[j].hidden=i!==j});if(focus)tabs.children[i].focus()}
+S.forEach(([ko,e,list],i)=>{
+ const b=el('button',{type:'button',id:'t'+i,textContent:ko});b.setAttribute('role','tab');b.setAttribute('aria-controls','p'+i);b.dataset.en=e;b.onclick=()=>pick(i);tabs.append(b);
+ const ul=el('ul');list.forEach(([k,v],n)=>{const s=el('span',{textContent:k});s.dataset.en=v;const a=el('a',{href:'#g'+i+'-'+n,textContent:'가이드 열기'});a.dataset.en='Open guide';a.setAttribute('aria-label',k+' 가이드 열기');a.onclick=x=>{x.preventDefault();$('gmsg').hidden=false};ul.append(el('li',{},s,a))});
+ const p=el('div',{id:'p'+i,className:'panel',tabIndex:0},ul);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t'+i);panels.append(p)});
+const gm=el('p',{id:'gmsg',hidden:true,textContent:'가이드 본문은 다음 단계에서 연결합니다.'});gm.setAttribute('role','status');gm.dataset.en='Guide pages will be linked in the next step.';panels.after(gm);
+tabs.onkeydown=e=>{const i=[...tabs.children].indexOf(e.target),n=S.length,j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();pick(j,true)}};
+pick(0);
+const C=[['부산대학교','Pusan National University','부산광역시 금정구 부산대학로63번길 2','pusan.ac.kr'],['국립부경대학교','Pukyong National University','부산광역시 남구 용소로 45','pknu.ac.kr'],['부산외국어대학교','Busan University of Foreign Studies','부산광역시 금정구 금샘로485번길 65','bufs.ac.kr'],['동아대학교','Dong-A University','부산광역시 사하구 낙동대로550번길 37','donga.ac.kr'],['경성대학교','Kyungsung University','부산광역시 남구 수영로 309','ks.ac.kr'],['국립한국해양대학교','Korea Maritime & Ocean University','부산광역시 영도구 태종로 727','kmou.ac.kr'],['경상국립대학교','Gyeongsang National University','경상남도 진주시 진주대로 501','gnu.ac.kr'],['국립창원대학교','Changwon National University','경상남도 창원시 의창구 창원대학로 20','changwon.ac.kr'],['경남대학교','Kyungnam University','경상남도 창원시 마산합포구 경남대학로 7','kyungnam.ac.kr'],['인제대학교','Inje University','경상남도 김해시 인제로 197','inje.ac.kr'],['영산대학교(양산)','Youngsan University','경상남도 양산시 주남로 288','ysu.ac.kr'],['가야대학교(김해)','Kaya University','경상남도 김해시 삼계로 208','kaya.ac.kr']];
+function find(){const q=$('q').value.trim().toLowerCase(),r=C.filter(c=>c.slice(0,3).join(' ').toLowerCase().includes(q));
+ $('schools').replaceChildren(...r.map(c=>el('li',{},el('h3',{textContent:en?c[1]:c[0]}),el('div',{textContent:c[2]}),el('a',{href:'https://www.'+c[3],target:'_blank',rel:'noopener',textContent:en?'School website':'학교 홈페이지'}))));
+ $('count').textContent=r.length?(en?r.length+' campuses':r.length+'개 캠퍼스'):(en?'No match. Try part of the school name.':'결과가 없어요. 학교 이름 일부만 입력해 보세요.')}
+$('q').oninput=find;
+['부산대','부경대','동아대','경상국립대','인제대'].forEach(n=>$('quick').append(el('button',{type:'button',className:'ic',textContent:n,onclick:()=>{$('q').value=n==='부산대'?'부산대학교':n.replace('대','대학교').replace('대학교립대','국립대');if(n==='경상국립대')$('q').value='경상국립';find()}})));
+find();
+['베트남','중국','네팔','우즈베키스탄','방글라데시','몽골','미얀마','기타'].forEach(n=>$('nats').append(el('label',{},el('input',{type:'radio',name:'nat',value:n}),n)));
+$('send').onclick=()=>{let first;['name','email','msg','c1','c2'].forEach(id=>{const i=$(id),ok=i.type==='checkbox'?i.checked:i.value.trim()&&i.checkValidity();i.setAttribute('aria-invalid',!ok);$('e-'+id).hidden=!!ok;if(!ok&&!first)first=i});$('done').hidden=!!first;if(first)first.focus()};
+$('f').onsubmit=e=>e.preventDefault();
+document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>$('type').value=a.dataset.type));
+const d=$('drawer'),o=$('open');
+o.onclick=()=>{d.showModal();o.setAttribute('aria-expanded','true')};
+$('close').onclick=()=>d.close();d.onclose=()=>o.setAttribute('aria-expanded','false');
+d.onclick=e=>{if(e.target===d||e.target.closest('a'))d.close()};
+function openHash(){const t=$(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true}
+addEventListener('hashchange',openHash);openHash();
+$('lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'ko';
+ document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.ko??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.ko});
+ $('lang').textContent=en?'KO':'EN';$('lang').setAttribute('aria-label',en?'한국어로 전환':'Switch to English');find()};
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
+<!--
+## 이미지 슬롯 표
+| 슬러그 | 비율 | 섹션 | 장면 설명 (영문 프롬프트) | alt (한국어) |
+|---|---|---|---|---|
+| hero-home | 16:9 | 1 히어로 | Gwangan Bridge and Jinju Nam River across an open book; students and family walking on the right; left 40% calm ivory space | 부산·경남에서 함께 걷는 유학생과 가족 |
+| student-campus | 4:3 | 4 서비스 | Vietnamese and Nepali students checking a notebook beside a suitcase on a hillside campus path | 캠퍼스에서 첫 주 계획을 확인하는 유학생 |
+| family-settle | 4:3 | 5 왜 STAY B | Graduate student, spouse and child planning the week at a kitchen table | 식탁에서 한 주를 계획하는 유학생 가족 |
+| community-supper | 1:1 | 7 대학·어학원 | Top view of four friends sharing gimbap and soup at a neighborhood eatery | 동네 식당에서 함께 식사하는 학생들 |
+| family-care-guide | 4:3 | 8 가족(아플 때) | Public information desk, staff showing a paper map to an older parent and adult daughter; no medical equipment or white coats | 안내 창구에서 지도를 보는 가족 |
+| family-visit | 4:3 | 8 가족 방문 | Parents and student child strolling on a Busan seaside boardwalk, late afternoon | 부산 바닷가를 걷는 유학생과 부모님 |
+공통 스타일: warm editorial paper illustration; deep green, ivory, terracotta; soft natural light.
+공통 네거티브: text, letters, logo, watermark, surgery, hospital bed, syringe, distorted hands.
+별도 목록: og-image (1200×630), PWA 아이콘 192·512px.
+-->
